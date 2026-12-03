@@ -1119,6 +1119,38 @@ local function buildMenu()
     end)
     UI.CloseBtn = CloseBtn
 
+    local minimized = false
+    MinBtn.MouseButton1Click:Connect(function()
+        minimized = not minimized
+        if minimized then
+            TweenService:Create(Main, TweenInfo.new(0.22, Enum.EasingStyle.Quart),
+                {Size=UDim2.fromOffset(UI.menuApp.width, 42)}):Play()
+            UI.Sidebar.Visible = false
+            UI.Content.Visible = false
+            UI.StatusBar.Visible = false
+            MinBtn.Text = "▢"
+        else
+            TweenService:Create(Main, TweenInfo.new(0.22, Enum.EasingStyle.Quart),
+                {Size=UDim2.fromOffset(UI.menuApp.width, UI.menuApp.height)}):Play()
+            UI.Sidebar.Visible = true
+            UI.Content.Visible = true
+            UI.StatusBar.Visible = true
+            MinBtn.Text = "—"
+        end
+        if UI.setStatus then UI.setStatus(minimized and "menu minimized" or "menu restored") end
+    end)
+
+    CloseBtn.MouseButton1Click:Connect(function()
+        UI.isOpen = false
+        UI.Main.Visible = false
+        UI.MinBtn.Text = "—"
+        UI.Sidebar.Visible = true
+        UI.Content.Visible = true
+        UI.StatusBar.Visible = true
+        Main.Size = UDim2.fromOffset(UI.menuApp.width, UI.menuApp.height)
+        if UI.setStatus then UI.setStatus("menu closed · RShift to reopen") end
+    end)
+
     local SIDEBAR_W = 176
     UI.SIDEBAR_W = SIDEBAR_W
     local Sidebar = Instance.new("Frame")
